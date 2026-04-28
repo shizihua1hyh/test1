@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>模型性能 - Web攻击行为检测系统</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body {
+            background-color: #f5f7fa;
+            font-family: "Microsoft YaHei", sans-serif;
+        }
+        .card {
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+            margin-bottom: 24px;
+        }
+        .img-show {
+            max-width: 100%;
+            border-radius: 8px;
+            border: 1px solid #eee;
+        }
+        .footer-custom {
+            background-color: #212529;
+            color: #fff;
+            padding: 20px 0;
+            margin-top: 50px;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+    <!-- 导航栏 -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+        <div class="container">
+            <a class="navbar-brand" href="/">Web攻击检测系统</a>
+            <div class="collapse navbar-collapse">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" href="/">首页</a></li>
+                    <li class="nav-item"><a class="nav-link" href="/detect">实时检测</a></li>
+                    <li class="nav-item"><a class="nav-link active" href="/performance">模型性能</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container py-5">
+        <h2 class="text-center mb-4">模型性能与系统测试</h2>
+
+        <!-- 1. 模型评估指标表格 -->
+        <div class="card p-4">
+            <h4>📊 模型性能指标对比</h4>
+            <p>采用准确率、精确率、召回率、F1值、ROC-AUC 5项指标评估</p>
+            <div class="table-responsive">
+                <table class="table table-bordered table-hover text-center">
+                    <thead class="table-dark">
+                        <tr>
+                            <th>模型</th>
+                            <th>准确率</th>
+                            <th>精确率</th>
+                            <th>召回率</th>
+                            <th>F1值</th>
+                            <th>ROC-AUC</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>逻辑回归</td>
+                            <td>0.6471</td>
+                            <td>0.6667</td>
+                            <td>0.5000</td>
+                            <td>0.5714</td>
+                            <td>0.6806</td>
+                        </tr>
+                        <tr>
+                            <td>决策树</td>
+                            <td>0.8235</td>
+                            <td>0.7778</td>
+                            <td>0.8750</td>
+                            <td>0.8235</td>
+                            <td>0.8264</td>
+                        </tr>
+                        <tr>
+                            <td>LightGBM</td>
+                            <td>0.8235</td>
+                            <td>0.7273</td>
+                            <td>1.0000</td>
+                            <td>0.8421</td>
+                            <td>0.9167</td>
+                        </tr>
+                        <tr class="table-primary">
+                            <td>TextCNN</td>
+                            <td>0.9874</td>
+                            <td>0.7391</td>
+                            <td>0.7391</td>
+                            <td>0.7391</td>
+                            <td>0.9894</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- 2. 性能图表 -->
+        <div class="card p-4">
+            <h4>📈 模型对比可视化图表</h4>
+            <div class="row">
+                <div class="col-md-6 mb-3">
+                    <h6>ROC曲线对比</h6>
+                    <img src="/static/images/roc_curve.png" class="img-show">
+                </div>
+                <div class="col-md-6 mb-3">
+                    <h6>模型性能对比图</h6>
+                    <img src="/static/images/model_comparison.png" class="img-show">
+                </div>
+                <div class="col-md-12">
+                    <h6>LightGBM特征重要性</h6>
+                    <img src="/static/images/feature_importance.png" class="img-show">
+                </div>
+            </div>
+        </div>
+
+        <!-- 3. 系统架构图 -->
+        <div class="card p-4">
+            <h4>🏗️ 系统架构图</h4>
+            <p>分层设计：数据层 → 预处理层 → 特征工程层 → 模型检测层 → 结果输出层</p>
+            <img src="https://img-blog.csdnimg.cn/20250320152226864.png" class="img-show">
+            <div class="mt-3">
+                <ul>
+                    <li><b>数据层</b>：Apache原始日志、公开数据集</li>
+                    <li><b>预处理层</b>：日志解析、数据清洗、标注</li>
+                    <li><b>特征工程层</b>：URL/参数/行为特征提取</li>
+                    <li><b>模型检测层</b>：4种模型实时检测</li>
+                    <li><b>结果输出层</b>：Web界面展示检测结果</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- 4. 性能压测结果 -->
+        <div class="card p-4">
+            <h4>⚡ 系统性能压测（Apache Benchmark）</h4>
+            <div class="table-responsive">
+                <table class="table table-bordered text-center">
+                    <thead class="table-dark">
+                        <tr>
+                            <th>并发数</th>
+                            <th>吞吐量（请求/秒）</th>
+                            <th>平均响应延迟（ms）</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>10</td><td>128</td><td>78</td></tr>
+                        <tr><td>50</td><td>112</td><td>446</td></tr>
+                        <tr><td>100</td><td>96</td><td>1042</td></tr>
+                        <tr><td>200</td><td>72</td><td>2776</td></tr>
+                    </tbody>
+                </table>
+            </div>
+            <p class="text-success mt-2">✅ 系统满足实时检测需求，高并发下稳定运行</p>
+        </div>
+
+        <!-- 5. 数据集说明 -->
+        <div class="card p-4">
+            <h4>📚 数据集与泛化测试</h4>
+            <ul>
+                <li>自有数据集：Apache真实访问日志</li>
+                <li>公开数据集：CSIC 2010、HTTP CSIC Dataset</li>
+                <li>跨数据集测试：模型泛化能力验证</li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- 底部 -->
+    <div class="footer-custom">
+        <div class="container">
+            <p class="mb-0">Web攻击行为检测系统 © 毕业设计</p>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
